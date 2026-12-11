@@ -272,4 +272,7 @@ $screenData
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
-}
+}.url("https://generativelanguage.googleapis.com/v1beta/models/${models[modelIdx]}:generateContent?key=$apiKey")
+"search_google" -> acc?.openUrl("https://www.google.com/search?q=" + Uri.encode(value))
+"search_youtube" -> acc?.openUrl("https://www.youtube.com/results?search_query=" + Uri.encode(value))
+
