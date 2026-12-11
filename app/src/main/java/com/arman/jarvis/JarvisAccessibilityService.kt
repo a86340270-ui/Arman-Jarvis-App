@@ -97,8 +97,7 @@ class JarvisAccessibilityService : AccessibilityService() {
         if (!label.isNullOrBlank()) {
             val rect = Rect()
             node.getBoundsInScreen(rect)
-            sb.append("[$label | x:${rect.centerX()}, y:${rect.centerY()}]
-")
+            sb.append("[$label | x:${rect.centerX()}, y:${rect.centerY()}]\n")
         }
         for (i in 0 until node.childCount) {
             collectNodes(node.getChild(i), sb, depth + 1)
