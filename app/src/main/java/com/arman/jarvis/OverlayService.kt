@@ -266,10 +266,6 @@ $screenData
 
     override fun onDestroy() {
         super.onDestroy()
-        if (::micButton.isInitialized) windowManager.removeView(micButton)
-        speechRecognizer?.destroy()
-        tts.shutdown()
-    }
 
     
 
