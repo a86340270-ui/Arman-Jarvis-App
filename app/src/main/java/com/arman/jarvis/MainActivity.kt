@@ -65,6 +65,11 @@ class MainActivity : AppCompatActivity() {
         val btnStart = Button(this).apply {
             text = "4. JARVIS फ्लोटिंग बटन चालू करें"
             setOnClickListener {
+                if (ActivityCompat.checkSelfPermission(this@MainActivity, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                    ActivityCompat.requestPermissions(this@MainActivity, arrayOf(Manifest.permission.RECORD_AUDIO), 101)
+                    Toast.makeText(this@MainActivity, "पहले माइक की अनुमति Allow करें", Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
                 if (!Settings.canDrawOverlays(this@MainActivity)) {
                     Toast.makeText(this@MainActivity, "पहले Overlay अनुमति दें", Toast.LENGTH_SHORT).show()
                     return@setOnClickListener
